@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="noir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un espacio sencillo para organizar tus materias y recursos de estudio.">
+    <title>Proyecto 24 | Estudia a tu ritmo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Proyecto 24, inicio">
+            <span class="brand-mark" aria-hidden="true">24</span>
+            <span>Proyecto <strong>24</strong></span>
+        </a>
+        <label class="theme-control" for="theme-select">
+            <span>Paleta</span>
+            <select id="theme-select" aria-label="Elegir paleta de colores">
+                <option value="noir">Noir</option>
+                <option value="pastel">Pastel</option>
+            </select>
+        </label>
+    </header>
+
+    <main id="inicio">
+        <section class="welcome" aria-labelledby="welcome-title">
+            <p class="eyebrow">TU ESPACIO DE ESTUDIO</p>
+            <h1 id="welcome-title">Estudia a tu <span>ritmo.</span></h1>
+            <p class="welcome-copy">Encuentra tus materias y organiza el camino para aprender, una unidad a la vez.</p>
+
+            <label class="search-box" for="subject-search">
+                <span class="search-label">Buscar materia</span>
+                <input id="subject-search" type="search" placeholder="Prueba con Física o Programación" autocomplete="off">
+            </label>
+        </section>
+
+        <section class="subjects-section" aria-labelledby="subjects-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TU BIBLIOTECA</p>
+                    <h2 id="subjects-title">Materias</h2>
+                </div>
+                <p id="results-count" class="results-count" aria-live="polite"></p>
+            </div>
+
+            <div id="subject-grid" class="subject-grid"></div>
+            <p id="empty-results" class="empty-state" hidden>No encontramos materias con ese nombre.</p>
+        </section>
+
+        <section id="subject-detail" class="subject-detail" aria-labelledby="detail-title" hidden>
+            <button id="back-to-subjects" class="back-button" type="button">Volver a materias</button>
+            <p class="eyebrow">MATERIA</p>
+            <h2 id="detail-title" tabindex="-1"></h2>
+            <p class="detail-intro">Cada materia puede organizarse por unidades, temas y recursos.</p>
+            <div id="unit-list" class="unit-list"></div>
+        </section>
+    </main>
+
+    <!-- El reproductor queda disponible sin quitar espacio al contenido. -->
+    <aside class="music-player" aria-label="Reproductor de música">
+        <label for="track-select">Música para estudiar</label>
+        <select id="track-select">
+            <!-- Las opciones de música se cargan dinámicamente desde app.js -->
+        </select>
+        <audio id="music-player" controls preload="none" aria-label="Controles de reproducción"></audio>
+        <p id="music-status" class="music-status" aria-live="polite">La música es opcional; elige una pista para comenzar.</p>
+    </aside>
+</body>
+</html>
