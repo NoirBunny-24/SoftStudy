@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="noir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un espacio sencillo para organizar tus materias y recursos de estudio.">
+    <title>SoftStudy</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <!-- Encabezado global: identidad del sitio y selector de apariencia. -->
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="SoftStudy, inicio">
+            <span class="brand-mark" aria-hidden="true">☾</span>
+            <span>SoftStudy</span>
+        </a>
+        <div class="header-controls">
+            <label class="theme-control" for="theme-select">
+                <span>Paleta</span>
+                <select id="theme-select" aria-label="Elegir paleta de colores">
+                    <option value="noir">Noir</option>
+                    <option value="pastel">Pastel</option>
+                </select>
+            </label>
+            <details class="settings-menu">
+                <summary class="settings-button">Ajustes</summary>
+                <div class="settings-panel" aria-label="Ajustes de audio">
+                    <h2>Audio</h2>
+                    <label class="audio-toggle" for="effects-enabled">
+                        <input id="effects-enabled" type="checkbox">
+                        <span>Efectos de sonido</span>
+                    </label>
+                    <label class="audio-range" for="effects-volume">
+                        <span>Volumen de efectos</span>
+                        <output id="effects-volume-value" for="effects-volume"></output>
+                    </label>
+                    <input id="effects-volume" type="range" min="0" max="100" step="1">
+                    <button id="test-effect" class="test-effect-button" type="button">Probar efecto</button>
+                    <label class="audio-range" for="music-volume">
+                        <span>Volumen de música</span>
+                        <output id="music-volume-value" for="music-volume"></output>
+                    </label>
+                    <input id="music-volume" type="range" min="0" max="100" step="1">
+                    <p id="audio-settings-status" class="audio-settings-status" role="status" aria-live="polite">
+                        Tus preferencias se guardan en este dispositivo.
+                    </p>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <!-- Contenido principal: bienvenida, catálogo de materias y vista de unidades. -->
+    <main id="inicio">
+        <!-- Presenta SoftStudy y permite buscar materias por nombre. -->
+        <section class="welcome" aria-labelledby="welcome-title">
+            <p class="eyebrow">TU ESPACIO DE ESTUDIO</p>
+            <h1 id="welcome-title">Estudia a tu <span>ritmo.</span></h1>
+            <p class="welcome-copy">Encuentra tus materias y organiza el camino para aprender, una unidad a la vez.</p>
+
+            <label class="search-box" for="subject-search">
+                <span class="search-label">Buscar materia</span>
+                <input id="subject-search" type="search" placeholder="Prueba con Física o Programación" autocomplete="off">
+            </label>
+        </section>
+
+        <!-- Catálogo filtrable; app.js dibuja las tarjetas y el contador de resultados. -->
+        <section class="subjects-section" aria-labelledby="subjects-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TU BIBLIOTECA</p>
+                    <h2 id="subjects-title">Materias</h2>
+                </div>
+                <p id="results-count" class="results-count" aria-live="polite"></p>
+            </div>
+
+            <div id="subject-grid" class="subject-grid"></div>
+            <p id="empty-results" class="empty-state" hidden>No encontramos materias con ese nombre.</p>
+        </section>
+
+        <!-- Vista de la materia seleccionada; sus unidades se generan desde app.js. -->
+        <section id="subject-detail" class="subject-detail" aria-labelledby="detail-title" hidden>
+            <button id="back-to-subjects" class="back-button" type="button">Volver a materias</button>
+            <p class="eyebrow">MATERIA</p>
+            <h2 id="detail-title" tabindex="-1"></h2>
+            <p class="detail-intro">Cada materia puede organizarse por unidades, temas y recursos.</p>
+            <div id="unit-list" class="unit-list"></div>
+        </section>
+    </main>
+
+    <!-- Reproductor persistente: la lista actual contiene archivos que ya existen en el proyecto. -->
+    <aside class="music-player" aria-label="Reproductor de música">
+        <div class="music-player-info">
+            <span class="music-player-mark" aria-hidden="true">
+                <span class="music-player-mark-bars"><i></i><i></i><i></i></span>
+            </span>
+            <div class="music-player-copy">
+                <span class="music-player-title">Música para estudiar</span>
+                <strong id="current-track-name">Selecciona una pista</strong>
+                <p id="music-status" class="music-status" aria-live="polite">
+                    La música es opcional; elige una pista para comenzar.
+                </p>
+            </div>
+        </div>
+        <label class="visually-hidden" for="track-select">Seleccionar pista</label>
+        <select id="track-select" class="music-track-select">
+            <option value="">-- Selecciona una pista --</option>
+            <optgroup label="Pistas disponibles">
+                <option value="audio/music/Extras_STH06.mp3">Pista 1</option>
+                <option value="audio/music/GALLERY_SG.mp3">Pista 2</option>
+            </optgroup>
+        </select>
+        <div class="music-player-controls">
+            <button
+                id="music-loop"
+                class="music-control-button music-loop-button"
+                type="button"
+                aria-label="Repetir pista"
+                aria-pressed="false"
+                title="Repetir pista"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" />
+                </svg>
+            </button>
+            <button
+                id="music-play-toggle"
+                class="music-control-button music-play-button"
+                type="button"
+                aria-label="Reproducir música"
+                disabled
+            >
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 5 11 7-11 7z" />
+                </svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5h3v14H8zM15 5h3v14h-3z" />
+                </svg>
+            </button>
+        </div>
+        <div class="music-progress">
+            <span id="music-current-time" class="music-time">0:00</span>
+            <input
+                id="music-progress"
+                class="music-progress-range"
+                type="range"
+                min="0"
+                max="0"
+                step="0.1"
+                value="0"
+                aria-label="Posición en la pista"
+                disabled
+            >
+            <span id="music-duration" class="music-time">0:00</span>
+        </div>
+        <audio id="music-player" preload="metadata"></audio>
+    </aside>
+</body>
+</html>
